@@ -73,7 +73,7 @@ export default defineConfig({
 })
 ```
 
-Pin a tag when installing (`github:atom63/demo-recorder#v0.1.0`) so re-records are reproducible.
+Pin a tag or commit when installing (`github:atom63/demo-recorder#<sha>`) so re-records are reproducible.
 
 ## Developing
 
@@ -84,5 +84,5 @@ npm run verify                                   # the motion rule on the defaul
 CHROMIUM_PATH=/opt/pw-browsers/chromium npm run example
 ```
 
-Improve the recorder here, not in a project's copy; tag a release and bump the projects that use it.
+Improve the recorder here, not in a project's copy; then bump the pinned commit in the projects that use it.
 Users: [atom63/atom63-tools](https://github.com/atom63/atom63-tools) (Axis Studio).

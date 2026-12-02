@@ -19,4 +19,4 @@ A project-agnostic recorder for scripted UI demo videos, its SOP and its Claude 
 - Every concurrent motion reads the one `CameraMotion` token; no per-call durations or curves.
 - After a change: `npm run typecheck`, `npm run verify`, and record the example (`npm run example`) and look at
   its contact sheet (`node bin/demo-recorder.mjs sheet examples/basic/demos/preview/rings.mp4`).
-- Conventional Commit titles, English bodies. Tag releases `vX.Y.Z`; projects pin a tag.
+- Conventional Commit titles, English bodies. Projects pin a commit (or a `vX.Y.Z` tag).
