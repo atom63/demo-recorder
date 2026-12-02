@@ -1,5 +1,10 @@
 # demo-recorder
 
+> **Moved.** The recorder is now managed in the Atom63 design system monorepo as
+> [`packages/demo-recorder`](https://github.com/atom63/atom63-design-system/tree/main/packages/demo-recorder)
+> (`@atom63/demo-recorder`). This repository is a read-only mirror that projects can pin by commit until the
+> package is published to npm; send changes to the design system repo.
+
 Scripted UI demo videos for any web project. Playwright drives the real UI, a fake cursor shows every move,
 one standard camera move pushes in on what changes, and ffmpeg writes a sharp H.264 MP4 with a cover. The
 same code re-records every video after a UI change.
