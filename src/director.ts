@@ -50,10 +50,11 @@ async function firstPresent(candidates: Locator[], fallback: Locator) {
 }
 
 export const DEFAULT_UI: UiAdapter = {
-  option: (page, value) => page.locator(`[role='option'][data-value='${value}'], [role='option']:has-text('${value}')`).first(),
+  option: (page, value) => page.locator(`[role='option'][data-value='${value}']`).or(page.getByRole('option', { name: value, exact: true })).first(),
   selectTrigger: (page, id) => page.locator(`#${id}`),
   sliderThumb: (slider) => slider.locator('xpath=ancestor-or-self::*[@data-slot="slider-thumb"][1]'),
-  sliderTrack: (slider) => slider.locator('xpath=ancestor::*[@data-slot="slider-control" or @data-slot="slider-track"][1]'),
+  // The control (the full hit area) when there is one, else the track; the control contains the track, so it comes first.
+  sliderTrack: (slider) => slider.locator('xpath=ancestor::*[@data-slot="slider-control"][1]').or(slider.locator('xpath=ancestor::*[@data-slot="slider-track"][1]')).first(),
 }
 
 /** A region to frame with `Director.frame()`: a selector, counted on both axes or only on one. */
