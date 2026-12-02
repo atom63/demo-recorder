@@ -1,0 +1,46 @@
+{
+  "name": "@atom63/demo-recorder",
+  "version": "0.1.0",
+  "description": "Scripted UI demo videos: Playwright drives the real UI, a fake cursor shows it, one standard camera move pushes in, ffmpeg writes the MP4. Plus the SOP and a Claude skill.",
+  "type": "module",
+  "bin": {
+    "demo-recorder": "bin/demo-recorder.mjs"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./verify": "./src/verify.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "templates",
+    "SOP.md",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "verify": "tsx scripts/self-check.ts",
+    "example": "cd examples/basic && node ../../bin/demo-recorder.mjs --preview"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "tsx": "^4.21.0"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.45.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.12.3",
+    "playwright": "^1.60.0",
+    "typescript": "~6.0.2"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/atom63/demo-recorder.git"
+  }
+}
